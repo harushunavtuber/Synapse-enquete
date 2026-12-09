@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SYNAPSE // Dossier d’enquête</title>
+<meta name="claude:search" content="Site d’enquête de style hacker et espionnage sur l’organisation Synapse. On y navigue entre des dossiers classifiés (personnel, Cruz, Willow, Langford), un réseau de liens interactif et une liste de pistes à élucider. Ambiance terminal vert sur fond noir, comme un tableau d’enquête ou un jeu de rôle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#050805;--panel:#0a110a;--fg:#33ff66;--dim:#1f9a40;--warn:#ffb000;--red:#ff3b3b;--line:#134d24;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Courier New",ui-monospace,monospace;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);z-index:9}
+#boot{position:fixed;inset:0;background:var(--bg);z-index:20;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}#boot canvas{width:min(300px,70vw);height:auto}.bt{letter-spacing:4px;text-shadow:0 0 8px var(--fg)}#log{margin:0;width:min(440px,90vw);min-height:110px;font:inherit;font-size:13px}.bw{width:min(440px,90vw);border:1px solid var(--fg);height:12px}#bar{height:100%;width:0;background:var(--fg);box-shadow:0 0 8px var(--fg)}.hn{color:var(--dim);font-size:12px}
+#login{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.lb{width:min(380px,100%);border:1px solid var(--fg);padding:20px;background:var(--panel);box-shadow:0 0 18px rgba(51,255,102,.25)}
+.lb label{display:block;font-size:12px;color:var(--dim);margin-top:14px}
+.lb input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--fg);font:inherit;font-size:16px;padding:8px;margin-top:4px;outline:none}
+.lb input:focus{border-color:var(--fg);box-shadow:0 0 6px var(--fg)}
+.lb button{margin-top:18px;width:100%;background:var(--fg);color:var(--bg);border:0;font:inherit;font-weight:700;padding:10px;cursor:pointer;letter-spacing:2px}
+#lm{min-height:20px;margin-top:10px;font-size:13px;color:var(--warn)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;letter-spacing:3px;text-shadow:0 0 8px var(--fg)}
+.st{color:var(--warn);font-size:13px}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:0;max-width:1100px;margin:0 auto}
+nav{border-right:1px solid var(--line);padding:12px}
+nav button{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--dim);font:inherit;padding:8px;cursor:pointer}
+nav button:hover,nav button.on{color:var(--fg);border-color:var(--line);background:var(--panel);text-shadow:0 0 6px var(--fg)}
+main{padding:18px;min-width:0}
+.card{border:1px solid var(--line);background:var(--panel);padding:14px 16px;margin-bottom:14px}
+.card h3{margin:0 0 8px;color:var(--warn);font-size:14px;letter-spacing:2px}
+.tag{display:inline-block;border:1px solid var(--red);color:var(--red);padding:0 6px;font-size:12px;margin-right:6px}
+.tag.ok{border-color:var(--fg);color:var(--fg)}
+h2{margin:0 0 12px;font-size:18px;letter-spacing:2px}
+h2::before{content:"> "}
+ul{margin:0;padding-left:18px}
+.cur::after{content:"█";animation:b 1s steps(1) infinite}
+@keyframes b{50%{opacity:0}}
+svg{width:100%;height:auto;max-height:480px;border:1px solid var(--line);background:var(--panel)}
+.nd{cursor:pointer}.nd circle{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
+.nd text{fill:var(--fg);font-size:12px;text-anchor:middle}
+.nd:hover circle{fill:var(--line)}
+.lk{stroke:var(--dim);stroke-width:1;stroke-dasharray:4 3}
+.q{border-left:3px solid var(--warn);padding-left:10px;margin:8px 0}
+details{margin-left:14px;border-left:1px dashed var(--line);padding-left:10px}.card>details{margin-left:0;border-left:0;padding-left:0}summary{cursor:pointer;color:var(--warn);padding:3px 0}summary:hover{text-shadow:0 0 6px var(--warn)}.f{cursor:pointer;padding:2px 4px}.f:hover{background:var(--line)}.f i{color:var(--dim);font-style:normal;font-size:13px}.f::before{content:"└─ [FICHIER] ";color:var(--dim)}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}nav{border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px}nav button{width:auto}}
+
+#desk{position:relative;height:540px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#0c1a0e,#050805);overflow:hidden}
+.ic{position:absolute;width:92px;text-align:center;cursor:pointer;padding:6px 2px;font-size:12px;user-select:none;border:1px solid transparent}
+.ic:hover{background:var(--line);border-color:var(--dim)}
+.ic b{display:block;font-size:34px;line-height:1.2;font-weight:400}
+.win{position:absolute;width:min(430px,92%);max-height:430px;border:1px solid var(--fg);background:var(--bg);box-shadow:0 0 14px rgba(51,255,102,.25);display:flex;flex-direction:column}
+.wh{display:flex;justify-content:space-between;background:var(--line);padding:4px 8px;cursor:move;font-size:13px;touch-action:none}
+.wh .x{cursor:pointer;color:var(--red)}
+.wb{overflow:auto;padding:8px}
+.wb .card{border:0;padding:0;margin:0 0 8px;background:none}
+.tb{position:absolute;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:3px 8px;font-size:12px;color:var(--dim)}
+
+.sb{background:none;border:1px solid var(--line);color:var(--dim);font:inherit;font-size:13px;padding:6px 10px;margin:0 4px 6px 0;cursor:pointer}
+.sb.on,.sb:hover{color:var(--fg);border-color:var(--fg);background:var(--bg)}
+.cx{word-break:break-all;color:var(--warn);font-size:13px;border:1px dashed var(--line);padding:8px;margin:8px 0}
+#sp label{display:block;font-size:12px;color:var(--dim)}
+#sp select,#sp textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--fg);font:inherit;font-size:16px;padding:6px;margin:4px 0 8px}
+.ms{border-left:3px solid var(--line);padding:4px 10px;margin:10px 0}
+.tc{width:100%;border-collapse:collapse;font-size:13px}.tc td,.tc th{border-bottom:1px solid var(--line);padding:4px;text-align:left}
+</style>
+</head>
+<body>
+<div id="login"><div class="lb"><div class="bt">// SYNAPSE — ACCÈS RESTREINT //</div><div class="st" style="margin-top:6px">AUTHENTIFICATION REQUISE</div><label>IDENTIFIANT</label><input id="lu" autocomplete="off" value=""><label>MOT DE PASSE</label><input id="lp" type="password" autocomplete="off"><button id="lg">[ CONNEXION ]</button><div id="lm"></div></div></div>
+<div id="boot"><div class="bt">// LIAISON SATELLITE //</div><canvas id="sat" width="300" height="300"></canvas><div id="co" class="st"></div><pre id="log"></pre><div class="bw"><div id="bar"></div></div><div class="hn">[ cliquer pour passer ]</div></div>
+<header><h1>SYNAPSE // ENQUÊTE</h1><div class="st">ACCÈS : RESTREINT — DOSSIER PERSONNEL</div></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const D={
+reseau:{t:"Réseau de liens",h:()=>`<div class="card"><h3>BUREAU — SYNAPSE_OS</h3><div id="desk"></div></div>`},
+sat:{t:"Pistage satellite",h:()=>`<div class="card"><h3>PISTAGE SATELLITE — SAT-07</h3><canvas id="trk" width="640" height="360" style="width:100%;height:auto;border:1px solid var(--line);background:var(--bg)"></canvas><div id="tl" class="st" style="margin-top:8px"></div></div><div class="card"><h3>TRANSMISSIONS CHIFFRÉES</h3><div id="sm"></div><div id="sp"></div></div><div class="card"><h3>CIBLES SUIVIES</h3><div id="tg"></div><p style="color:var(--dim);font-size:12px">Simulation : les positions sont fictives.</p></div>`},
+synapse:{t:"Synapse — Personnel",h:()=>`<div class="card"><h3>PERSONNEL IDENTIFIÉ</h3><ul>
+<li><span class="tag ok">INTERVIEWÉE</span><b>Mme Valdren</b> : cheveux courts et foncés, attitude stricte et directe.</li>
+<li><span class="tag">ANALYSTE</span>Une femme, médecin et analyste, cheveux longs et bruns. Travaille dans un laboratoire où sont réalisées des analyses sanguines.</li>
+<li><span class="tag">NON IDENTIFIÉ</span>Un homme en blouse blanche, cheveux courts, lunettes noires.</li>
+<li><span class="tag">ARMÉ</span>Personnel armé, vêtu de tenues bleues.</li></ul></div>
+<div class="card"><h3>ACTIVITÉ SUSPECTE</h3><p>Des membres de l’organisation se déplacent afin de récupérer du sang. <span class="tag">UTILISATION INCONNUE</span></p></div>`},
+cruz:{t:"Cruz — Enfant de Synapse",h:()=>`<div class="card"><h3>PROFIL : CRUZ</h3><p><span class="tag">MENACE POTENTIELLE</span><span class="tag">MOYENS ILLIMITÉS</span></p><ul>
+<li>Enfant de Synapse disposant de moyens illimités.</li>
+<li>En relation avec <b>Price</b>, autrefois encadré par <b>Elowen Belrose Morgan</b>.</li>
+<li>Elowen enquêtait sur Synapse avant d’être tuée.</li>
+<li>Lien éventuel entre son enquête et sa mort : <b>à établir</b>.</li>
+<li>Capable de passer à l’acte, mais aurait besoin de moyens pour y parvenir.</li>
+<li>Price connaissait les conflits impliquant <b>The Lost</b>, les <b>Hell Vipers</b>, <b>Sinclair</b> et <b>Omniscient</b>.</li></ul></div>`},
+willow:{t:"Willow — Hell Vipers MC",h:()=>`<div class="card"><h3>PROFIL : WILLOW</h3><ul>
+<li>Enfant de Synapse.</li>
+<li>Possédait une <b>puce</b> dont la fonction reste inconnue.</li>
+<li>Au sein du Hell Vipers MC, seules la présidente et <b>Ignacio</b> auraient été au courant.</li></ul></div>`},
+langford:{t:"Theodore Langford",h:()=>`<div class="card"><h3>PROFIL : THEODORE LANGFORD</h3><ul>
+<li>Souhaitait faire adopter une <b>intelligence artificielle</b> ainsi qu’un <b>décret</b> concernant Synapse.</li>
+<li>Motivations, intentions et nature de ses relations avec l’organisation : <b>à approfondir</b>.</li></ul></div>`},
+faits:{t:"Faits récents",h:()=>`<div class="card"><h3>CHRONOLOGIE DES ÉVÉNEMENTS</h3><ul>
+<li><span class="tag">PRISE D’OTAGE</span>Le SR ont pris en <b>otage</b> un gars qui bossait à Synapse, car sa petite amie était une <b>support SR</b>.</li>
+<li><span class="tag">ATTAQUE</span>Ils se sont fait attaquer par des <b>gens armés</b>.</li>
+<li><span class="tag">MENACE</span>Prise d’otage : le <b>président</b> est menacé.</li>
+<li><span class="tag">DIMANCHE</span>Président pris en <b>otage</b> avec <b>Dona</b>, puis, 3 h plus tard, mort dans un <b>crash d’avion</b> (qui ? à préciser).</li></ul></div>
+<div class="card"><h3>SANG & INFORMATEURS</h3><ul>
+<li>Sang pris au <b>SAMS</b> tout le temps par Synapse.</li>
+<li>Infos fournies par des <b>docteurs internes</b>.</li>
+<li>Soi-disant que Synapse a fait disparaître les <b>Skyd</b>.</li>
+<li>« La docteur » : <b>à préciser</b>.</li></ul></div>
+<div class="card"><h3>IDENTITÉ À VÉRIFIER</h3><div class="q">Nom : <b>Von Van</b> ?</div></div>`},
+pistes:{t:"Pistes & questions",h:()=>`<div class="card"><h3>POINTS À ÉLUCIDER</h3>
+<div class="q">Quel lien entre les <b>prélèvements sanguins</b>, les <b>puces</b>, les <b>Enfants de Synapse</b> et le <b>projet d’IA</b> ?</div>
+<div class="q">Qu’avait découvert <b>Elowen</b> avant sa mort ?</div>
+<div class="q">Quelles informations détenait <b>Price</b> ?</div>
+<div class="q">Quelle est l’étendue réelle des ressources de <b>Cruz</b> ?</div>
+<div class="q">À quoi sert la puce de <b>Willow</b> ?</div>
+<div class="q">Pourquoi le sang est-il récupéré, et pour quel usage ?</div>
+<div class="q">Pourquoi du sang est-il pris au <b>SAMS</b> en permanence ?</div>
+<div class="q">Qu’est-il arrivé aux <b>Skyd</b> ?</div>
+<div class="q">Qui est <b>Von Van</b> ?</div>
+<div class="q">Qui est mort dans le <b>crash d’avion</b>, et quel lien avec la prise d’otage ?</div></div><p class="cur">En attente de nouveaux indices</p>`}
+};
+const N=[["Synapse","synapse"],["Cruz","cruz"],["Price","cruz"],["Elowen","cruz"],["Willow","willow"],["Hell Vipers","willow"],["Langford","langford"],["Valdren","synapse"],["The Lost","cruz"],["Sinclair","cruz"],["Omniscient","cruz"],["Skyd","faits"],["Von Van ?","faits"]];
+const L=[[0,1],[1,2],[2,3],[0,4],[4,5],[0,6],[0,7],[2,8],[2,9],[2,10],[2,5],[3,0],[0,11],[0,12]];
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+Object.keys(D).forEach(k=>{const b=document.createElement("button");b.textContent="["+D[k].t+"]";b.dataset.k=k;b.onclick=()=>{location.hash=k};nav.appendChild(b)});
+function graph(){const g=document.getElementById("g");if(!g)return;const c=[350,220];
+const P=N.map((n,i)=>{if(i==0)return c;const a=(i-1)/(N.length-1)*Math.PI*2-1.2;return[c[0]+Math.cos(a)*270,c[1]+Math.sin(a)*170]});
+let s=L.map(l=>`<line class="lk" x1="${P[l[0]][0]}" y1="${P[l[0]][1]}" x2="${P[l[1]][0]}" y2="${P[l[1]][1]}"/>`).join("");
+s+=N.map((n,i)=>`<g class="nd" data-k="${n[1]}"><circle cx="${P[i][0]}" cy="${P[i][1]}" r="${i?26:34}"/><text x="${P[i][0]}" y="${P[i][1]+4}">${n[0]}</text></g>`).join("");
+g.innerHTML=s;g.querySelectorAll(".nd").forEach(e=>e.onclick=()=>{location.hash=e.dataset.k})}
+function desk(){const d=document.getElementById('desk');if(!d)return;const I=[['synapse','📁','Personnel'],['cruz','📁','Cruz'],['willow','📁','Willow'],['langford','📁','Langford'],['faits','📁','Faits récents'],['pistes','📄','Pistes']];let z=1,n=0;
+I.forEach((c,i)=>{const e=document.createElement('div');e.className='ic';e.style.left=(12+Math.floor(i/3)*104)+'px';e.style.top=(12+i%3*100)+'px';e.innerHTML='<b>'+c[1]+'</b>'+c[2];e.onclick=()=>op(c[0]);d.appendChild(e)});
+const tb=document.createElement('div');tb.className='tb';tb.textContent='SYNAPSE_OS — clique sur une icône pour ouvrir un dossier';d.appendChild(tb);
+function op(k){let w=d.querySelector('.win[data-k="'+k+'"]');if(w){w.style.zIndex=++z;return}
+w=document.createElement('div');w.className='win';w.dataset.k=k;const o=(n++%5)*26;const nw=d.clientWidth<600;w.style.left=nw?'4%':(220+o)+'px';w.style.top=(14+o)+'px';w.style.zIndex=++z;
+w.innerHTML='<div class="wh"><span>SYNAPSE/'+D[k].t+'</span><span class="x">[X]</span></div><div class="wb">'+D[k].h()+'</div>';d.appendChild(w);
+const h=w.firstChild;h.onpointerdown=ev=>{if(ev.target.className=='x')return;const sx=ev.clientX-w.offsetLeft,sy=ev.clientY-w.offsetTop;h.setPointerCapture(ev.pointerId);h.onpointermove=m=>{w.style.left=Math.max(0,Math.min(d.clientWidth-w.offsetWidth,m.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(d.clientHeight-60,m.clientY-sy))+'px'};h.onpointerup=()=>{h.onpointermove=null}};
+h.querySelector('.x').onclick=()=>w.remove();w.onpointerdown=()=>{w.style.zIndex=++z}}}
+function sub(){const sm=document.getElementById('sm'),sp=document.getElementById('sp');if(!sm)return;
+const CH=[['CH-01','SYNAPSE','142.350'],['CH-02','SAMS','156.800'],['CH-03','HELL VIPERS MC','433.920'],['CH-04','LANGFORD','868.100']];
+const AL={'SYN-256':'syn256','VIPER-X':'viperx','OMNI-9':'omni9'};const E=new TextEncoder(),Dc=new TextDecoder();
+function enc(m,k){const b=E.encode(m),kb=E.encode(k);return Array.from(b,(v,i)=>(v^kb[i%kb.length]).toString(16).padStart(2,'0')).join('').replace(/(.{8})/g,'$1 ').trim()}
+function dec(h,k){const b=h.replace(/ /g,'').match(/../g).map(v=>parseInt(v,16)),kb=E.encode(k);return Dc.decode(Uint8Array.from(b,(v,i)=>v^kb[i%kb.length]))}
+function ts(){return new Date().toLocaleTimeString('fr-FR')}
+const S=window._s||(window._s={J:['[SYS] Liaison SAT-07 établie','[SYS] Canaux CH-01 à CH-04 initialisés'],IN:[['CH-02','SYN-256','Prélèvement de sang effectué. Infos fournies par les docteurs internes.'],['CH-01','SYN-256','Personnel armé en tenue bleue en déplacement pour récupérer du sang.'],['CH-03','VIPER-X','Seules la présidente et Ignacio connaissent la fonction de la puce.'],['CH-04','OMNI-9','Décret et projet d’intelligence artificielle concernant Synapse en préparation.'],['CH-01','SYN-256','Nom Von Van à vérifier.']].map((q,i)=>({c:q[0],a:q[1],h:enc(q[2],AL[q[1]]),d:false,t:'0'+(2+i)+':'+(10+i*7)}))});
+const P={
+em(){sp.innerHTML='<label>CANAL</label><select id="ec">'+CH.map(c=>'<option>'+c[0]+' — '+c[1]+'</option>').join('')+'</select><label>CHIFFREMENT</label><select id="ea">'+Object.keys(AL).map(a=>'<option>'+a+'</option>').join('')+'</select><label>MESSAGE</label><textarea id="emsg" rows="3" placeholder="Saisis ton message..."></textarea><button class="sb" id="eb">[ CHIFFRER ET ÉMETTRE ]</button><div id="eo"></div>';
+document.getElementById('eb').onclick=()=>{const t=document.getElementById('emsg'),m=t.value.trim();if(!m)return;const a=document.getElementById('ea').value,c=document.getElementById('ec').value.slice(0,5);S.J.push('['+ts()+'] ÉMIS '+c+' '+a+' ('+m.length+' car.)');document.getElementById('eo').innerHTML='<div class="cx">'+enc(m,AL[a])+'</div><div class="st">> TRANSMIS VIA SAT-07 — '+c+' — '+a+'</div>';t.value=''}},
+rc(){sp.innerHTML=S.IN.map((q,i)=>'<div class="ms"><div class="st">'+q.c+' · '+q.t+' · '+q.a+'</div><div class="cx" id="rx'+i+'" style="'+(q.d?'color:var(--fg)':'')+'">'+(q.d?dec(q.h,AL[q.a]):q.h)+'</div><button class="sb" data-i="'+i+'">'+(q.d?'[ DÉCHIFFRÉ ]':'[ DÉCHIFFRER ]')+'</button></div>').join('');
+sp.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=b.dataset.i,q=S.IN[i];if(q.d)return;q.d=true;b.textContent='[ DÉCHIFFREMENT... ]';const el=document.getElementById('rx'+i),p=dec(q.h,AL[q.a]);let n=0;const iv=setInterval(()=>{n+=2;el.textContent=p.slice(0,n)+q.h.slice(n);if(n>=p.length){clearInterval(iv);el.textContent=p;el.style.color='#33ff66';b.textContent='[ DÉCHIFFRÉ ]';S.J.push('['+ts()+'] REÇU '+q.c+' '+q.a+' déchiffré')}},40)})},
+ca(){sp.innerHTML='<table class="tc"><tr><th>CANAL</th><th>CIBLE</th><th>MHz</th><th>ÉTAT</th></tr>'+CH.map((c,i)=>'<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td>'+c[2]+'</td><td>'+(i==2?'SILENCE':'ACTIF')+'</td></tr>').join('')+'</table><p class="st">Fréquences fictives — simulation.</p><div class="cx">SYN-256 · VIPER-X · OMNI-9 — rotation des clés : 24 h</div>'},
+jo(){sp.innerHTML='<div class="cx" style="color:var(--fg)">'+S.J.join('<br>')+'</div>'}};
+const M=[['em','ÉMISSION'],['rc','RÉCEPTION'],['ca','CANAUX'],['jo','JOURNAL']];
+sm.innerHTML=M.map(m=>'<button class="sb" data-m="'+m[0]+'">'+m[1]+'</button>').join('');
+function g2(k){sm.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==k));P[k]()}
+sm.querySelectorAll('button').forEach(b=>b.onclick=()=>g2(b.dataset.m));g2('rc')}
+function trk(){const c=document.getElementById('trk');if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.height,tl=document.getElementById('tl'),ls=document.getElementById('tg');
+const T=[['SYNAPSE — LABO',.22,.34],['SAMS',.47,.62],['HELL VIPERS MC',.68,.28],['CRUZ',.8,.7],['LANGFORD',.36,.18]];
+sub();ls.innerHTML=T.map((q,i)=>'<div id="t'+i+'">[ ] '+q[0]+'</div>').join('');let t=0;
+function f(){if(document.getElementById('trk')!==c)return;t+=.01;x.clearRect(0,0,W,H);x.lineWidth=1;x.strokeStyle='#134d24';
+for(let i=0;i<=16;i++){x.beginPath();x.moveTo(i*W/16,0);x.lineTo(i*W/16,H);x.stroke()}for(let j=0;j<=8;j++){x.beginPath();x.moveTo(0,j*H/8);x.lineTo(W,j*H/8);x.stroke()}
+const u=(t*.08)%1,sx=u*W,sy=H/2+Math.sin(u*Math.PI*4)*H*.36;
+x.strokeStyle='#1f9a40';x.setLineDash([3,5]);x.beginPath();for(let k=0;k<=W;k+=4){const yy=H/2+Math.sin(k/W*Math.PI*4)*H*.36;k?x.lineTo(k,yy):x.moveTo(k,yy)}x.stroke();x.setLineDash([]);
+const r=60+Math.sin(t*6)*5;x.strokeStyle='#33ff66';x.beginPath();x.arc(sx,sy,r,0,7);x.stroke();
+x.fillStyle='#33ff66';x.fillRect(sx-4,sy-4,8,8);x.fillRect(sx-14,sy-1,8,2);x.fillRect(sx+6,sy-1,8,2);
+T.forEach((q,i)=>{const tx=q[1]*W,ty=q[2]*H,lk=Math.hypot(tx-sx,ty-sy)<r;x.strokeStyle=lk?'#ffb000':'#1f9a40';x.strokeRect(tx-5,ty-5,10,10);if(lk){x.beginPath();x.moveTo(tx-12,ty);x.lineTo(tx+12,ty);x.moveTo(tx,ty-12);x.lineTo(tx,ty+12);x.stroke();x.beginPath();x.moveTo(sx,sy);x.lineTo(tx,ty);x.stroke()}
+x.fillStyle=lk?'#ffb000':'#1f9a40';x.font='13px monospace';x.fillText(q[0],tx+9,ty-8);const e=document.getElementById('t'+i);if(e){e.textContent=(lk?'[●] ':'[ ] ')+q[0]+(lk?' — VERROUILLÉ':' — hors portée');e.style.color=lk?'#ffb000':'#1f9a40'}});
+tl.textContent='LAT '+((.5-sy/H)*180).toFixed(2)+'  LON '+(u*360-180).toFixed(2)+'  ALT 35786 KM  STATUT : SUIVI ACTIF';requestAnimationFrame(f)}f()}
+function show(){const k=D[location.hash.slice(1)]?location.hash.slice(1):"reseau";
+main.innerHTML="<h2>"+D[k].t+"</h2>"+D[k].h();
+nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));desk();trk();window.scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+const lines=["> INITIALISATION DU TERMINAL...","> CONNEXION AU SERVEUR SÉCURISÉ... OK","> CONTOURNEMENT DU PARE-FEU... OK","> DÉCHIFFREMENT DU DOSSIER « SYNAPSE »... OK","> ACCÈS ACCORDÉ."];
+const bt=document.getElementById("boot");let i=0;
+(function(){const cv=document.getElementById('sat'),x=cv.getContext('2d'),lg=document.getElementById('log'),br=document.getElementById('bar'),co=document.getElementById('co');const R=Math.PI/180;let t=0,p=0,k=0;const L=[[0,'> SYNCHRONISATION SATELLITE SAT-07...'],[20,'> VERROUILLAGE DE LA CIBLE... OK'],[40,'> LIAISON MONTANTE CHIFFRÉE... OK'],[60,'> CONTOURNEMENT DU PARE-FEU... OK'],[80,'> DÉCHIFFREMENT DU DOSSIER « SYNAPSE »... OK'],[100,'> ACCÈS ACCORDÉ.']];
+function P(la,lo){const c=Math.cos(la);return[150+c*Math.sin(lo+t)*100,150-Math.sin(la)*100,c*Math.cos(lo+t)]}
+function line(f,a,b,s){x.beginPath();let on=false;for(let v=a;v<=b;v+=s){const q=f(v);if(q[2]>=0){on?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);on=true}else on=false}x.stroke()}
+function draw(){if(!document.getElementById('boot'))return;t+=.02;x.clearRect(0,0,300,300);x.strokeStyle='#33ff66';x.lineWidth=1;x.globalAlpha=.9;x.beginPath();x.arc(150,150,100,0,7);x.stroke();x.globalAlpha=.4;
+for(let a=-60;a<=60;a+=30)line(v=>P(a*R,v*R),0,360,6);
+for(let o=0;o<360;o+=30)line(v=>P(v*R,o*R),-90,90,6);
+x.globalAlpha=.7;x.setLineDash([4,4]);x.beginPath();x.ellipse(150,150,140,45,-.4,0,7);x.stroke();x.setLineDash([]);
+const w=t*2.5,px=Math.cos(w)*140,py=Math.sin(w)*45,sx=150+px*Math.cos(-.4)-py*Math.sin(-.4),sy=150+px*Math.sin(-.4)+py*Math.cos(-.4);
+x.globalAlpha=1;x.fillStyle='#33ff66';x.fillRect(sx-3,sy-3,6,6);x.fillRect(sx-10,sy-1,5,2);x.fillRect(sx+5,sy-1,5,2);
+const q=P(30*R,20*R);if(q[2]>0){const r=6+(t*20%12);x.strokeStyle='#ffb000';x.beginPath();x.arc(q[0],q[1],r,0,7);x.stroke();x.beginPath();x.moveTo(q[0]-14,q[1]);x.lineTo(q[0]+14,q[1]);x.moveTo(q[0],q[1]-14);x.lineTo(q[0],q[1]+14);x.stroke();x.beginPath();x.moveTo(sx,sy);x.lineTo(q[0],q[1]);x.globalAlpha=.4;x.stroke()}
+requestAnimationFrame(draw)}
+window.go=function(){draw();const iv=setInterval(()=>{p=Math.min(100,p+1.6);br.style.width=p+'%';co.textContent='LAT '+(20+Math.random()*60).toFixed(2)+'  LON '+(Math.random()*180).toFixed(2)+'  ALT 35786 KM';while(k<L.length&&p>=L[k][0])lg.textContent+=L[k++][1]+'\n';if(p>=100){clearInterval(iv);setTimeout(()=>{const b=document.getElementById('boot');b&&b.remove()},600)}},60)};})();
+bt.onclick=()=>bt.remove();
+(function(){const u=document.getElementById('lu'),pw=document.getElementById('lp'),m=document.getElementById('lm'),lg=document.getElementById('login');let busy=false;
+function ok(){if(busy)return;if(!u.value.trim()||!pw.value){m.textContent='> IDENTIFIANT ET MOT DE PASSE REQUIS';return}if(u.value.trim().toLowerCase()!=='loba.radiata'||pw.value!=='2806'){m.textContent='> ACCÈS REFUSÉ — IDENTIFIANTS INVALIDES';pw.value='';return}busy=true;const L=['> VÉRIFICATION DES IDENTIFIANTS...','> EMPREINTE VALIDÉE...','> ACCÈS AUTORISÉ'];let i=0;m.textContent='';(function n(){if(i<L.length){m.textContent=L[i++];setTimeout(n,450)}else{lg.remove();window.go()}})()}
+document.getElementById('lg').onclick=ok;[u,pw].forEach(e=>e.onkeydown=ev=>{if(ev.key=='Enter')ok()});pw.focus()})();
+</script>
+</body>
+</html>
