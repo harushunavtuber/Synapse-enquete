@@ -2,19 +2,19 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>SYNAPSE // Dossier d’enquête</title>
-<meta name="claude:search" content="Site d’enquête de style hacker et espionnage sur l’organisation Synapse. On y navigue entre des dossiers classifiés (personnel, Cruz, Willow, Langford), un réseau de liens interactif et une liste de pistes à élucider. Ambiance terminal vert sur fond noir, comme un tableau d’enquête ou un jeu de rôle.">
+<title>Archives — Dossier</title>
+<meta name="claude:search" content="Site fictif sobre, aux tons gris et noirs, pour un jeu de rôle. Il contient un dossier d’enquête (fiches de personnages, bureau de fichiers, pistage satellite, transmissions chiffrées simulées) derrière un écran de connexion de style hacker avec pluie de caractères.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#050805;--panel:#0a110a;--fg:#33ff66;--dim:#1f9a40;--warn:#ffb000;--red:#ff3b3b;--line:#134d24;
+:root{--bg:#0e0f12;--panel:#15171b;--fg:#d7dae0;--dim:#8a909b;--warn:#c9b37e;--red:#c0392b;--line:#2a2d34;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Courier New",ui-monospace,monospace;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Helvetica Neue",Arial,sans-serif;min-height:100vh}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);z-index:9}
 #boot{position:fixed;inset:0;background:var(--bg);z-index:20;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}#boot canvas{width:min(300px,70vw);height:auto}.bt{letter-spacing:4px;text-shadow:0 0 8px var(--fg)}#log{margin:0;width:min(440px,90vw);min-height:110px;font:inherit;font-size:13px}.bw{width:min(440px,90vw);border:1px solid var(--fg);height:12px}#bar{height:100%;width:0;background:var(--fg);box-shadow:0 0 8px var(--fg)}.hn{color:var(--dim);font-size:12px}
 #login{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
-.lb{width:min(380px,100%);border:1px solid var(--fg);padding:20px;background:var(--panel);box-shadow:0 0 18px rgba(51,255,102,.25)}
+.lb{width:min(380px,100%);border:1px solid var(--fg);padding:20px;background:var(--panel);box-shadow:0 0 18px rgba(215,218,224,.25)}
 .lb label{display:block;font-size:12px;color:var(--dim);margin-top:14px}
 .lb input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--fg);font:inherit;font-size:16px;padding:8px;margin-top:4px;outline:none}
 .lb input:focus{border-color:var(--fg);box-shadow:0 0 6px var(--fg)}
@@ -46,11 +46,11 @@ svg{width:100%;height:auto;max-height:480px;border:1px solid var(--line);backgro
 details{margin-left:14px;border-left:1px dashed var(--line);padding-left:10px}.card>details{margin-left:0;border-left:0;padding-left:0}summary{cursor:pointer;color:var(--warn);padding:3px 0}summary:hover{text-shadow:0 0 6px var(--warn)}.f{cursor:pointer;padding:2px 4px}.f:hover{background:var(--line)}.f i{color:var(--dim);font-style:normal;font-size:13px}.f::before{content:"└─ [FICHIER] ";color:var(--dim)}
 @media(max-width:700px){.wrap{grid-template-columns:1fr}nav{border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px}nav button{width:auto}}
 
-#desk{position:relative;height:540px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#0c1a0e,#050805);overflow:hidden}
+#desk{position:relative;height:540px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#1a1d23,#0e0f12);overflow:hidden}
 .ic{position:absolute;width:92px;text-align:center;cursor:pointer;padding:6px 2px;font-size:12px;user-select:none;border:1px solid transparent}
 .ic:hover{background:var(--line);border-color:var(--dim)}
 .ic b{display:block;font-size:34px;line-height:1.2;font-weight:400}
-.win{position:absolute;width:min(430px,92%);max-height:430px;border:1px solid var(--fg);background:var(--bg);box-shadow:0 0 14px rgba(51,255,102,.25);display:flex;flex-direction:column}
+.win{position:absolute;width:min(430px,92%);max-height:430px;border:1px solid var(--fg);background:var(--bg);box-shadow:0 0 14px rgba(215,218,224,.25);display:flex;flex-direction:column}
 .wh{display:flex;justify-content:space-between;background:var(--line);padding:4px 8px;cursor:move;font-size:13px;touch-action:none}
 .wh .x{cursor:pointer;color:var(--red)}
 .wb{overflow:auto;padding:8px}
@@ -64,17 +64,71 @@ details{margin-left:14px;border-left:1px dashed var(--line);padding-left:10px}.c
 #sp select,#sp textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--fg);font:inherit;font-size:16px;padding:6px;margin:4px 0 8px}
 .ms{border-left:3px solid var(--line);padding:4px 10px;margin:10px 0}
 .tc{width:100%;border-collapse:collapse;font-size:13px}.tc td,.tc th{border-bottom:1px solid var(--line);padding:4px;text-align:left}
+
+body::after{display:none}
+h1{font-size:22px;letter-spacing:2px;text-shadow:none}
+.sub{font-size:12px;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+.tri{height:5px;background:linear-gradient(90deg,#1d3f9f 33.3%,#fff 33.3% 66.6%,#c8102e 66.6%)}
+header{background:#0b0c0f;align-items:center}
+h2{letter-spacing:1px;text-transform:uppercase;font-size:17px}
+h2::before{content:"■ ";color:var(--red)}
+.bt{text-shadow:none}
+.lb button{background:var(--red);color:#fff}
+#log,.cx,#tl,.tb,.st{font-family:"Courier New",monospace}
+footer{max-width:1100px;margin:0 auto;padding:14px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+
+#eq{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;overflow:hidden;font:13px/1.9 "Courier New",monospace;word-break:break-all;color:var(--fg)}
+.tri,header,.wrap,footer{position:relative;z-index:1}
+
+#desk{height:620px;border-radius:10px;background:linear-gradient(135deg,#14161b,#1a1e26 55%,#0d0f13)}
+.di{position:absolute;width:84px;text-align:center;cursor:pointer;font-size:12px;user-select:none;padding:4px 0}
+.di b{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0 auto 4px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid #2a2d34;font-size:18px}
+.di:hover b{background:rgba(255,255,255,.16)}
+.dw{position:absolute;max-height:480px;border:1px solid #343843;border-radius:10px;background:rgba(14,15,18,.96);box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+.dw.mx{left:0!important;top:0!important;width:100%!important;max-height:none!important;height:calc(100% - 44px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:rgba(255,255,255,.05);cursor:move;font-size:13px;touch-action:none}
+.db i{display:inline-block;width:26px;text-align:center;margin-left:6px;border-radius:6px;background:rgba(255,255,255,.08);cursor:pointer;font-style:normal}
+.db i:last-child:hover{background:var(--red)}
+.dt{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(9,10,12,.96);border-top:1px solid #2a2d34;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:12px;z-index:99999}
+.dt button{background:rgba(255,255,255,.07);border:1px solid #2a2d34;color:var(--fg);font:inherit;font-size:12px;padding:5px 10px;border-radius:6px;cursor:pointer}
+#tw{display:flex;gap:6px;flex:1;overflow:hidden}#tc{text-align:right;font-size:11px;line-height:1.2}
+.ex{display:flex;min-height:260px}.exs{width:150px;border-right:1px solid var(--line);padding:8px;display:flex;flex-direction:column;gap:4px}
+.exs button{background:none;border:0;color:var(--fg);font:inherit;font-size:13px;text-align:left;padding:6px 8px;border-radius:6px;cursor:pointer}.exs button:hover{background:rgba(255,255,255,.1)}
+.exm{flex:1;padding:8px;min-width:0}.exp{font-size:12px;color:var(--dim);margin-bottom:8px}
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.ft{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;font-size:12px}.ft:hover{border-color:var(--fg)}
+.ft b{display:block;word-break:break-all}.ft i{color:var(--dim);font-style:normal}
+.dw.dc{border-color:#ff2a2a;background:#05060a}.dc .dh{color:#ff6b6b}
+.cz{font-size:44px;font-weight:900;letter-spacing:6px;color:#ff2a2a;text-shadow:3px 0 #8a0000,-3px 0 #ff7a7a;line-height:1.1}
+.cg{color:#ff2a2a;font:12px "Courier New",monospace;margin-bottom:8px}
+.cn pre{margin:0;font:12px/1.5 "Courier New",monospace;white-space:pre-wrap}.cl{color:#ffd166}.cf{color:#d7dae0;height:110px;overflow:auto;border:1px solid #333;padding:6px}
+.cr{font:12px "Courier New",monospace;margin:8px 0 4px}.cp{height:8px;background:#2a0d0d;border-radius:4px;margin-bottom:8px}.cp i{display:block;height:100%;width:0;background:#ff2a2a;border-radius:4px}
+
+.tri{display:none}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.tm{position:relative;width:min(560px,100%);border:1px solid #1fd16a;background:rgba(2,8,4,.88);box-shadow:0 0 30px rgba(31,209,106,.25);font-family:"Courier New",monospace;color:#1fd16a}
+.tt{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px solid #1fd16a;font-size:12px;background:rgba(31,209,106,.1)}
+.tb2{padding:16px}
+#tl2{margin:0 0 12px;font:13px/1.5 "Courier New",monospace;white-space:pre-wrap;min-height:78px}
+.gl{font-size:26px;font-weight:700;letter-spacing:4px;margin:6px 0 16px;animation:gl 2.5s infinite}
+@keyframes gl{0%,90%,100%{text-shadow:none;transform:none}92%{text-shadow:3px 0 #f33,-3px 0 #3ff;transform:translateX(2px)}95%{text-shadow:-3px 0 #f33,3px 0 #3ff;transform:translateX(-2px)}}
+.pr{display:flex;gap:10px;align-items:center;margin:8px 0}
+.pr input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px dashed #1fd16a;color:#7dffb0;font:inherit;font-size:16px;outline:none;padding:4px;caret-color:#1fd16a}
+#login button{margin-top:12px;background:transparent;color:#1fd16a;border:1px solid #1fd16a;font:inherit;padding:8px 14px;cursor:pointer;letter-spacing:2px;width:auto}
+#login button:hover{background:#1fd16a;color:#021005}
+.sk{animation:sk .4s}@keyframes sk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 </style>
 </head>
 <body>
-<div id="login"><div class="lb"><div class="bt">// SYNAPSE — ACCÈS RESTREINT //</div><div class="st" style="margin-top:6px">AUTHENTIFICATION REQUISE</div><label>IDENTIFIANT</label><input id="lu" autocomplete="off" value=""><label>MOT DE PASSE</label><input id="lp" type="password" autocomplete="off"><button id="lg">[ CONNEXION ]</button><div id="lm"></div></div></div>
+<div id="login"><canvas id="rain"></canvas><div class="tm"><div class="tt"><span>● ● ●</span><span>secure-shell — node-07</span></div><div class="tb2"><pre id="tl2"></pre><div class="gl">ACCÈS RESTREINT</div><div class="pr"><span>login:</span><input id="lu" autocomplete="off" spellcheck="false"></div><div class="pr"><span>password:</span><input id="lp" type="password" autocomplete="off"></div><button id="lg">[ ENTRER ]</button><div id="lm"></div></div></div></div>
 <div id="boot"><div class="bt">// LIAISON SATELLITE //</div><canvas id="sat" width="300" height="300"></canvas><div id="co" class="st"></div><pre id="log"></pre><div class="bw"><div id="bar"></div></div><div class="hn">[ cliquer pour passer ]</div></div>
-<header><h1>SYNAPSE // ENQUÊTE</h1><div class="st">ACCÈS : RESTREINT — DOSSIER PERSONNEL</div></header>
+<div id="eq"></div><div class="tri"></div><header><div><h1>ARCHIVES</h1><div class="sub">Dossier interne</div></div><div class="st">ACCÈS RESTREINT — DOSSIER SYNAPSE</div></header>
 <div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<footer>Site fictif réalisé pour un projet de jeu de rôle.</footer>
 <script>
 const D={
 reseau:{t:"Réseau de liens",h:()=>`<div class="card"><h3>BUREAU — SYNAPSE_OS</h3><div id="desk"></div></div>`},
-sat:{t:"Pistage satellite",h:()=>`<div class="card"><h3>PISTAGE SATELLITE — SAT-07</h3><canvas id="trk" width="640" height="360" style="width:100%;height:auto;border:1px solid var(--line);background:var(--bg)"></canvas><div id="tl" class="st" style="margin-top:8px"></div></div><div class="card"><h3>TRANSMISSIONS CHIFFRÉES</h3><div id="sm"></div><div id="sp"></div></div><div class="card"><h3>CIBLES SUIVIES</h3><div id="tg"></div><p style="color:var(--dim);font-size:12px">Simulation : les positions sont fictives.</p></div>`},
+sat:{t:"Pistage satellite",h:()=>`<div class="card"><h3>CENTRE DE CONTRÔLE — SAT-07</h3><canvas id="hud" width="640" height="330" style="width:100%;height:auto;border:1px solid var(--line);background:var(--bg)"></canvas></div><div class="card"><h3>MODULES D’ANALYSE</h3><canvas id="hud2" width="640" height="320" style="width:100%;height:auto;border:1px solid var(--line);background:var(--bg)"></canvas></div><div class="card"><h3>PISTAGE SATELLITE — SAT-07</h3><canvas id="trk" width="640" height="360" style="width:100%;height:auto;border:1px solid var(--line);background:var(--bg)"></canvas><div id="tl" class="st" style="margin-top:8px"></div></div><div class="card"><h3>TRANSMISSIONS CHIFFRÉES</h3><div id="sm"></div><div id="sp"></div></div><div class="card"><h3>CIBLES SUIVIES</h3><div id="tg"></div><p style="color:var(--dim);font-size:12px">Simulation : les positions sont fictives.</p></div>`},
 synapse:{t:"Synapse — Personnel",h:()=>`<div class="card"><h3>PERSONNEL IDENTIFIÉ</h3><ul>
 <li><span class="tag ok">INTERVIEWÉE</span><b>Mme Valdren</b> : cheveux courts et foncés, attitude stricte et directe.</li>
 <li><span class="tag">ANALYSTE</span>Une femme, médecin et analyste, cheveux longs et bruns. Travaille dans un laboratoire où sont réalisées des analyses sanguines.</li>
@@ -99,13 +153,19 @@ faits:{t:"Faits récents",h:()=>`<div class="card"><h3>CHRONOLOGIE DES ÉVÉNEME
 <li><span class="tag">PRISE D’OTAGE</span>Le SR ont pris en <b>otage</b> un gars qui bossait à Synapse, car sa petite amie était une <b>support SR</b>.</li>
 <li><span class="tag">ATTAQUE</span>Ils se sont fait attaquer par des <b>gens armés</b>.</li>
 <li><span class="tag">MENACE</span>Prise d’otage : le <b>président</b> est menacé.</li>
-<li><span class="tag">DIMANCHE</span>Président pris en <b>otage</b> avec <b>Dona</b>, puis, 3 h plus tard, mort dans un <b>crash d’avion</b> (qui ? à préciser).</li></ul></div>
+<li><span class="tag">DIMANCHE</span>Président pris en <b>otage</b> avec <b>Dona</b>, puis, 3 h plus tard, mort dans un <b>crash d’avion</b> (qui ? à préciser).</li>
+<li><span class="tag">ENLÈVEMENT</span><b>Priska</b>, patronne du Noise, kidnappée par des hommes en blanc.</li></ul></div>
 <div class="card"><h3>SANG & INFORMATEURS</h3><ul>
 <li>Sang pris au <b>SAMS</b> tout le temps par Synapse.</li>
 <li>Infos fournies par des <b>docteurs internes</b>.</li>
 <li>Soi-disant que Synapse a fait disparaître les <b>Skyd</b>.</li>
 <li>« La docteur » : <b>à préciser</b>.</li></ul></div>
 <div class="card"><h3>IDENTITÉ À VÉRIFIER</h3><div class="q">Nom : <b>Von Van</b> ?</div></div>`},
+priska:{t:"Priska — Le Noise",h:()=>`<div class="card"><h3>PROFIL : PRISKA</h3><p><span class="tag">ENLEVÉE</span><span class="tag">PUCÉE</span><span class="tag">LOCALISÉE H24</span></p><ul>
+<li>Priska est la <b>patronne du Noise</b>.</li>
+<li>Elle a été <b>kidnappée</b> par des <b>hommes en blanc</b>.</li>
+<li>Elle a informé l’enquêteur, par <b>bloc-notes</b>, qu’elle est <b>pucée</b>.</li>
+<li>Elle est <b>localisée H24</b> par Synapse.</li></ul></div>`},
 pistes:{t:"Pistes & questions",h:()=>`<div class="card"><h3>POINTS À ÉLUCIDER</h3>
 <div class="q">Quel lien entre les <b>prélèvements sanguins</b>, les <b>puces</b>, les <b>Enfants de Synapse</b> et le <b>projet d’IA</b> ?</div>
 <div class="q">Qu’avait découvert <b>Elowen</b> avant sa mort ?</div>
@@ -116,37 +176,56 @@ pistes:{t:"Pistes & questions",h:()=>`<div class="card"><h3>POINTS À ÉLUCIDER<
 <div class="q">Pourquoi du sang est-il pris au <b>SAMS</b> en permanence ?</div>
 <div class="q">Qu’est-il arrivé aux <b>Skyd</b> ?</div>
 <div class="q">Qui est <b>Von Van</b> ?</div>
+<div class="q">Qui sont les <b>hommes en blanc</b> qui ont enlevé <b>Priska</b> ?</div>
+<div class="q">Quelle est la fonction de la puce de <b>Priska</b> ? Est-elle liée à celle de <b>Willow</b> ?</div>
 <div class="q">Qui est mort dans le <b>crash d’avion</b>, et quel lien avec la prise d’otage ?</div></div><p class="cur">En attente de nouveaux indices</p>`}
 };
 const N=[["Synapse","synapse"],["Cruz","cruz"],["Price","cruz"],["Elowen","cruz"],["Willow","willow"],["Hell Vipers","willow"],["Langford","langford"],["Valdren","synapse"],["The Lost","cruz"],["Sinclair","cruz"],["Omniscient","cruz"],["Skyd","faits"],["Von Van ?","faits"]];
 const L=[[0,1],[1,2],[2,3],[0,4],[4,5],[0,6],[0,7],[2,8],[2,9],[2,10],[2,5],[3,0],[0,11],[0,12]];
 const nav=document.getElementById("nav"),main=document.getElementById("main");
-Object.keys(D).forEach(k=>{const b=document.createElement("button");b.textContent="["+D[k].t+"]";b.dataset.k=k;b.onclick=()=>{location.hash=k};nav.appendChild(b)});
+Object.keys(D).forEach(k=>{const b=document.createElement("button");b.textContent=D[k].t;b.dataset.k=k;b.onclick=()=>{location.hash=k};nav.appendChild(b)});
 function graph(){const g=document.getElementById("g");if(!g)return;const c=[350,220];
 const P=N.map((n,i)=>{if(i==0)return c;const a=(i-1)/(N.length-1)*Math.PI*2-1.2;return[c[0]+Math.cos(a)*270,c[1]+Math.sin(a)*170]});
 let s=L.map(l=>`<line class="lk" x1="${P[l[0]][0]}" y1="${P[l[0]][1]}" x2="${P[l[1]][0]}" y2="${P[l[1]][1]}"/>`).join("");
 s+=N.map((n,i)=>`<g class="nd" data-k="${n[1]}"><circle cx="${P[i][0]}" cy="${P[i][1]}" r="${i?26:34}"/><text x="${P[i][0]}" y="${P[i][1]+4}">${n[0]}</text></g>`).join("");
 g.innerHTML=s;g.querySelectorAll(".nd").forEach(e=>e.onclick=()=>{location.hash=e.dataset.k})}
-function desk(){const d=document.getElementById('desk');if(!d)return;const I=[['synapse','📁','Personnel'],['cruz','📁','Cruz'],['willow','📁','Willow'],['langford','📁','Langford'],['faits','📁','Faits récents'],['pistes','📄','Pistes']];let z=1,n=0;
-I.forEach((c,i)=>{const e=document.createElement('div');e.className='ic';e.style.left=(12+Math.floor(i/3)*104)+'px';e.style.top=(12+i%3*100)+'px';e.innerHTML='<b>'+c[1]+'</b>'+c[2];e.onclick=()=>op(c[0]);d.appendChild(e)});
-const tb=document.createElement('div');tb.className='tb';tb.textContent='SYNAPSE_OS — clique sur une icône pour ouvrir un dossier';d.appendChild(tb);
-function op(k){let w=d.querySelector('.win[data-k="'+k+'"]');if(w){w.style.zIndex=++z;return}
-w=document.createElement('div');w.className='win';w.dataset.k=k;const o=(n++%5)*26;const nw=d.clientWidth<600;w.style.left=nw?'4%':(220+o)+'px';w.style.top=(14+o)+'px';w.style.zIndex=++z;
-w.innerHTML='<div class="wh"><span>SYNAPSE/'+D[k].t+'</span><span class="x">[X]</span></div><div class="wb">'+D[k].h()+'</div>';d.appendChild(w);
-const h=w.firstChild;h.onpointerdown=ev=>{if(ev.target.className=='x')return;const sx=ev.clientX-w.offsetLeft,sy=ev.clientY-w.offsetTop;h.setPointerCapture(ev.pointerId);h.onpointermove=m=>{w.style.left=Math.max(0,Math.min(d.clientWidth-w.offsetWidth,m.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(d.clientHeight-60,m.clientY-sy))+'px'};h.onpointerup=()=>{h.onpointermove=null}};
-h.querySelector('.x').onclick=()=>w.remove();w.onpointerdown=()=>{w.style.zIndex=++z}}}
+function desk(){const d=document.getElementById('desk');if(!d)return;let z=1,n=0;
+const IC=[['synapse','SY','Synapse'],['cruz','CZ','Cruz'],['willow','WL','Willow'],['langford','TL','Langford'],['priska','PK','Priska'],['exp','📁','Fichiers'],['con','>_','Console']];
+const FL={'Bureau':[['Valdren_Interview','.txt','synapse'],['Cruz_Profil','.log','cruz'],['Willow_Puce','.json','willow'],['Langford_Decret','.pdf','langford'],['Priska_Noise','.txt','priska'],['Faits_Recents','.log','faits'],['Pistes_Enquete','.notes','pistes'],['Pistage_SAT07','.dat','#sat']],'Documents':[['Skyd_Disparus','.bin','faits'],['VonVan_Nom','.notes','faits'],['SAMS_Prelevements','.csv','faits']],'Réseau':[['Transmissions_CH01-05','.log','#sat'],['Canaux_Chiffres','.dat','#sat']],'Quarantaine':[['Hommes_en_blanc','.txt','priska'],['Puce_Inconnue','.bin','willow']]};
+IC.forEach((c,i)=>{const e=document.createElement('div');e.className='di';e.style.left=(14+Math.floor(i/4)*96)+'px';e.style.top=(12+i%4*96)+'px';e.innerHTML='<b>'+c[1]+'</b>'+c[2];e.onclick=()=>op(c[0]);d.appendChild(e)});
+const tb=document.createElement('div');tb.className='dt';tb.innerHTML='<span>⊞</span><span id="tw"></span><span id="tc"></span>';d.appendChild(tb);
+const tw=tb.querySelector('#tw'),tc=tb.querySelector('#tc');
+function clk(){if(!d.isConnected){clearInterval(iv);return}const q=new Date();tc.innerHTML=q.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'<br>'+q.toLocaleDateString('fr-FR')}
+const iv=setInterval(clk,1000);clk();
+function mk(k,title,body,cls,w0){let w=d.querySelector('.dw[data-k="'+k+'"]');if(w){w.style.display='flex';w.style.zIndex=++z;return null}
+w=document.createElement('div');w.className='dw '+(cls||'');w.dataset.k=k;const o=(n++%5)*26,nw=d.clientWidth<640;w.style.width=nw?'94%':(w0||440)+'px';w.style.left=nw?'3%':(130+o)+'px';w.style.top=(14+o)+'px';w.style.zIndex=++z;
+w.innerHTML='<div class="dh"><span>'+title+'</span><span class="db"><i data-a="m">—</i><i data-a="x">▢</i><i data-a="c">✕</i></span></div><div class="wb">'+body+'</div>';d.appendChild(w);
+const b=document.createElement('button');b.textContent=title.split(' — ')[0];b.onclick=()=>{if(w.style.display=='none'){w.style.display='flex';w.style.zIndex=++z}else w.style.display='none'};tw.appendChild(b);
+const h=w.firstChild;
+h.onpointerdown=ev=>{if(ev.target.dataset.a)return;const sx=ev.clientX-w.offsetLeft,sy=ev.clientY-w.offsetTop;h.setPointerCapture(ev.pointerId);h.onpointermove=m=>{w.style.left=Math.max(0,Math.min(d.clientWidth-w.offsetWidth,m.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(d.clientHeight-80,m.clientY-sy))+'px'};h.onpointerup=()=>{h.onpointermove=null}};
+h.onclick=ev=>{const a=ev.target.dataset.a;if(a=='c'){w.remove();b.remove()}if(a=='m')w.style.display='none';if(a=='x')w.classList.toggle('mx')};
+w.onpointerdown=()=>{w.style.zIndex=++z};return w}
+function op(k){if(k=='exp')return ex();if(k=='con')return cons();mk(k,D[k].t+' — Bloc-notes',D[k].h(),'')}
+function ex(){const w=mk('exp','Explorateur de fichiers — WS-07','<div class="ex"><div class="exs"><b>Accès rapide</b>'+Object.keys(FL).map(k=>'<button data-f="'+k+'">'+k+'</button>').join('')+'</div><div class="exm"><div class="exp"></div><div class="exg"></div></div></div>','',620);if(!w)return;
+function r(f){w.querySelector('.exp').textContent='Poste › Archives › '+f;w.querySelector('.exg').innerHTML=FL[f].map((q,i)=>'<div class="ft" data-i="'+i+'"><b>'+q[0]+'</b><i>'+q[1]+'</i></div>').join('');w.querySelectorAll('.ft').forEach(e=>e.onclick=()=>{const t=FL[f][e.dataset.i][2];t[0]=='#'?location.hash=t.slice(1):op(t)})}
+w.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>r(b.dataset.f));r('Bureau')}
+function cons(){const w=mk('con','Command Prompt — Operator Console','<div class="cn"><div class="cz">SYNAPSE</div><div class="cg">SECURITY GROUP • OPERATOR CONSOLE</div><pre class="cl"></pre><div class="cr">Extraction et tri des rapports <span>0</span> / 697</div><div class="cp"><i></i></div><pre class="cf"></pre></div>','dc',560);if(!w)return;
+const L=['[BOOT] MODULE OPÉRATEUR CHARGÉ','[TARGET] STATION WS-07 ACQUISE','[DEFENSE] RÉPONSE ANTIVIRUS : ACTIVE','[BYPASS] Bascule vers un canal renforcé…','[STATUS] PIRATAGE RÉUSSI','[TASK] Construction de l’index des rapports…'],N=['NOISE_PRISKA','SYNAPSE_LABO','SAMS_PRELEVEMENT','CRUZ_INDEX','WILLOW_PUCE','LANGFORD_DECRET','SKYD_TRACE','VONVAN_CHECK'];
+const cl=w.querySelector('.cl'),cf=w.querySelector('.cf'),sp=w.querySelector('.cr span'),bar=w.querySelector('.cp i');let i=0,k=0;
+const iv=setInterval(()=>{if(!w.isConnected){clearInterval(iv);return}if(i<L.length){cl.textContent+=L[i++]+'\n';return}k=Math.min(697,k+9);sp.textContent=k;bar.style.width=(k/697*100)+'%';cf.textContent+='+ '+N[k%8]+'_'+(1670+k)+'.dat → compiled\n';cf.scrollTop=cf.scrollHeight;if(k>=697){clearInterval(iv);cl.textContent+='[STATUS] INDEX PRÊT\n'}},330)}
+}
 function sub(){const sm=document.getElementById('sm'),sp=document.getElementById('sp');if(!sm)return;
-const CH=[['CH-01','SYNAPSE','142.350'],['CH-02','SAMS','156.800'],['CH-03','HELL VIPERS MC','433.920'],['CH-04','LANGFORD','868.100']];
+const CH=[['CH-01','SYNAPSE','142.350'],['CH-02','SAMS','156.800'],['CH-03','HELL VIPERS MC','433.920'],['CH-04','LANGFORD','868.100'],['CH-05','LE NOISE','915.400']];
 const AL={'SYN-256':'syn256','VIPER-X':'viperx','OMNI-9':'omni9'};const E=new TextEncoder(),Dc=new TextDecoder();
 function enc(m,k){const b=E.encode(m),kb=E.encode(k);return Array.from(b,(v,i)=>(v^kb[i%kb.length]).toString(16).padStart(2,'0')).join('').replace(/(.{8})/g,'$1 ').trim()}
 function dec(h,k){const b=h.replace(/ /g,'').match(/../g).map(v=>parseInt(v,16)),kb=E.encode(k);return Dc.decode(Uint8Array.from(b,(v,i)=>v^kb[i%kb.length]))}
 function ts(){return new Date().toLocaleTimeString('fr-FR')}
-const S=window._s||(window._s={J:['[SYS] Liaison SAT-07 établie','[SYS] Canaux CH-01 à CH-04 initialisés'],IN:[['CH-02','SYN-256','Prélèvement de sang effectué. Infos fournies par les docteurs internes.'],['CH-01','SYN-256','Personnel armé en tenue bleue en déplacement pour récupérer du sang.'],['CH-03','VIPER-X','Seules la présidente et Ignacio connaissent la fonction de la puce.'],['CH-04','OMNI-9','Décret et projet d’intelligence artificielle concernant Synapse en préparation.'],['CH-01','SYN-256','Nom Von Van à vérifier.']].map((q,i)=>({c:q[0],a:q[1],h:enc(q[2],AL[q[1]]),d:false,t:'0'+(2+i)+':'+(10+i*7)}))});
+const S=window._s||(window._s={J:['[SYS] Liaison SAT-07 établie','[SYS] Canaux CH-01 à CH-05 initialisés'],IN:[['CH-02','SYN-256','Prélèvement de sang effectué. Infos fournies par les docteurs internes.'],['CH-01','SYN-256','Personnel armé en tenue bleue en déplacement pour récupérer du sang.'],['CH-03','VIPER-X','Seules la présidente et Ignacio connaissent la fonction de la puce.'],['CH-04','OMNI-9','Décret et projet d’intelligence artificielle concernant Synapse en préparation.'],['CH-01','SYN-256','Nom Von Van à vérifier.']].map((q,i)=>({c:q[0],a:q[1],h:enc(q[2],AL[q[1]]),d:false,t:'0'+(2+i)+':'+(10+i*7)}))});
 const P={
 em(){sp.innerHTML='<label>CANAL</label><select id="ec">'+CH.map(c=>'<option>'+c[0]+' — '+c[1]+'</option>').join('')+'</select><label>CHIFFREMENT</label><select id="ea">'+Object.keys(AL).map(a=>'<option>'+a+'</option>').join('')+'</select><label>MESSAGE</label><textarea id="emsg" rows="3" placeholder="Saisis ton message..."></textarea><button class="sb" id="eb">[ CHIFFRER ET ÉMETTRE ]</button><div id="eo"></div>';
 document.getElementById('eb').onclick=()=>{const t=document.getElementById('emsg'),m=t.value.trim();if(!m)return;const a=document.getElementById('ea').value,c=document.getElementById('ec').value.slice(0,5);S.J.push('['+ts()+'] ÉMIS '+c+' '+a+' ('+m.length+' car.)');document.getElementById('eo').innerHTML='<div class="cx">'+enc(m,AL[a])+'</div><div class="st">> TRANSMIS VIA SAT-07 — '+c+' — '+a+'</div>';t.value=''}},
 rc(){sp.innerHTML=S.IN.map((q,i)=>'<div class="ms"><div class="st">'+q.c+' · '+q.t+' · '+q.a+'</div><div class="cx" id="rx'+i+'" style="'+(q.d?'color:var(--fg)':'')+'">'+(q.d?dec(q.h,AL[q.a]):q.h)+'</div><button class="sb" data-i="'+i+'">'+(q.d?'[ DÉCHIFFRÉ ]':'[ DÉCHIFFRER ]')+'</button></div>').join('');
-sp.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=b.dataset.i,q=S.IN[i];if(q.d)return;q.d=true;b.textContent='[ DÉCHIFFREMENT... ]';const el=document.getElementById('rx'+i),p=dec(q.h,AL[q.a]);let n=0;const iv=setInterval(()=>{n+=2;el.textContent=p.slice(0,n)+q.h.slice(n);if(n>=p.length){clearInterval(iv);el.textContent=p;el.style.color='#33ff66';b.textContent='[ DÉCHIFFRÉ ]';S.J.push('['+ts()+'] REÇU '+q.c+' '+q.a+' déchiffré')}},40)})},
+sp.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=b.dataset.i,q=S.IN[i];if(q.d)return;q.d=true;b.textContent='[ DÉCHIFFREMENT... ]';const el=document.getElementById('rx'+i),p=dec(q.h,AL[q.a]);let n=0;const iv=setInterval(()=>{n+=2;el.textContent=p.slice(0,n)+q.h.slice(n);if(n>=p.length){clearInterval(iv);el.textContent=p;el.style.color='#d7dae0';b.textContent='[ DÉCHIFFRÉ ]';S.J.push('['+ts()+'] REÇU '+q.c+' '+q.a+' déchiffré')}},40)})},
 ca(){sp.innerHTML='<table class="tc"><tr><th>CANAL</th><th>CIBLE</th><th>MHz</th><th>ÉTAT</th></tr>'+CH.map((c,i)=>'<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td>'+c[2]+'</td><td>'+(i==2?'SILENCE':'ACTIF')+'</td></tr>').join('')+'</table><p class="st">Fréquences fictives — simulation.</p><div class="cx">SYN-256 · VIPER-X · OMNI-9 — rotation des clés : 24 h</div>'},
 jo(){sp.innerHTML='<div class="cx" style="color:var(--fg)">'+S.J.join('<br>')+'</div>'}};
 const M=[['em','ÉMISSION'],['rc','RÉCEPTION'],['ca','CANAUX'],['jo','JOURNAL']];
@@ -154,39 +233,85 @@ sm.innerHTML=M.map(m=>'<button class="sb" data-m="'+m[0]+'">'+m[1]+'</button>').
 function g2(k){sm.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==k));P[k]()}
 sm.querySelectorAll('button').forEach(b=>b.onclick=()=>g2(b.dataset.m));g2('rc')}
 function trk(){const c=document.getElementById('trk');if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.height,tl=document.getElementById('tl'),ls=document.getElementById('tg');
-const T=[['SYNAPSE — LABO',.22,.34],['SAMS',.47,.62],['HELL VIPERS MC',.68,.28],['CRUZ',.8,.7],['LANGFORD',.36,.18]];
+const T=[['SYNAPSE — LABO',.22,.34],['SAMS',.47,.62],['HELL VIPERS MC',.68,.28],['CRUZ',.8,.7],['LANGFORD',.36,.18],['LE NOISE — PRISKA',.57,.46]];
 sub();ls.innerHTML=T.map((q,i)=>'<div id="t'+i+'">[ ] '+q[0]+'</div>').join('');let t=0;
-function f(){if(document.getElementById('trk')!==c)return;t+=.01;x.clearRect(0,0,W,H);x.lineWidth=1;x.strokeStyle='#134d24';
+function f(){if(document.getElementById('trk')!==c)return;t+=.01;x.clearRect(0,0,W,H);x.lineWidth=1;x.strokeStyle='#2a2d34';
 for(let i=0;i<=16;i++){x.beginPath();x.moveTo(i*W/16,0);x.lineTo(i*W/16,H);x.stroke()}for(let j=0;j<=8;j++){x.beginPath();x.moveTo(0,j*H/8);x.lineTo(W,j*H/8);x.stroke()}
 const u=(t*.08)%1,sx=u*W,sy=H/2+Math.sin(u*Math.PI*4)*H*.36;
-x.strokeStyle='#1f9a40';x.setLineDash([3,5]);x.beginPath();for(let k=0;k<=W;k+=4){const yy=H/2+Math.sin(k/W*Math.PI*4)*H*.36;k?x.lineTo(k,yy):x.moveTo(k,yy)}x.stroke();x.setLineDash([]);
-const r=60+Math.sin(t*6)*5;x.strokeStyle='#33ff66';x.beginPath();x.arc(sx,sy,r,0,7);x.stroke();
-x.fillStyle='#33ff66';x.fillRect(sx-4,sy-4,8,8);x.fillRect(sx-14,sy-1,8,2);x.fillRect(sx+6,sy-1,8,2);
-T.forEach((q,i)=>{const tx=q[1]*W,ty=q[2]*H,lk=Math.hypot(tx-sx,ty-sy)<r;x.strokeStyle=lk?'#ffb000':'#1f9a40';x.strokeRect(tx-5,ty-5,10,10);if(lk){x.beginPath();x.moveTo(tx-12,ty);x.lineTo(tx+12,ty);x.moveTo(tx,ty-12);x.lineTo(tx,ty+12);x.stroke();x.beginPath();x.moveTo(sx,sy);x.lineTo(tx,ty);x.stroke()}
-x.fillStyle=lk?'#ffb000':'#1f9a40';x.font='13px monospace';x.fillText(q[0],tx+9,ty-8);const e=document.getElementById('t'+i);if(e){e.textContent=(lk?'[●] ':'[ ] ')+q[0]+(lk?' — VERROUILLÉ':' — hors portée');e.style.color=lk?'#ffb000':'#1f9a40'}});
+x.strokeStyle='#8a909b';x.setLineDash([3,5]);x.beginPath();for(let k=0;k<=W;k+=4){const yy=H/2+Math.sin(k/W*Math.PI*4)*H*.36;k?x.lineTo(k,yy):x.moveTo(k,yy)}x.stroke();x.setLineDash([]);
+const r=60+Math.sin(t*6)*5;x.strokeStyle='#d7dae0';x.beginPath();x.arc(sx,sy,r,0,7);x.stroke();
+x.fillStyle='#d7dae0';x.fillRect(sx-4,sy-4,8,8);x.fillRect(sx-14,sy-1,8,2);x.fillRect(sx+6,sy-1,8,2);
+T.forEach((q,i)=>{const tx=q[1]*W,ty=q[2]*H,lk=Math.hypot(tx-sx,ty-sy)<r;x.strokeStyle=lk?'#c9b37e':'#8a909b';x.strokeRect(tx-5,ty-5,10,10);if(lk){x.beginPath();x.moveTo(tx-12,ty);x.lineTo(tx+12,ty);x.moveTo(tx,ty-12);x.lineTo(tx,ty+12);x.stroke();x.beginPath();x.moveTo(sx,sy);x.lineTo(tx,ty);x.stroke()}
+x.fillStyle=lk?'#c9b37e':'#8a909b';x.font='13px monospace';x.fillText(q[0],tx+9,ty-8);const e=document.getElementById('t'+i);if(e){e.textContent=(lk?'[●] ':'[ ] ')+q[0]+(lk?' — VERROUILLÉ':' — hors portée');e.style.color=lk?'#c9b37e':'#8a909b'}});
 tl.textContent='LAT '+((.5-sy/H)*180).toFixed(2)+'  LON '+(u*360-180).toFixed(2)+'  ALT 35786 KM  STATUT : SUIVI ACTIF';requestAnimationFrame(f)}f()}
+(function(){const F='∫₀^∞ e^(−x²)dx = √π/2   F = G·m₁·m₂ / r²   v = √(GM/r)   ΔV = Isp·g₀·ln(m₀/m_f)   T = 2π√(a³/μ)   ∇×B = μ₀J + μ₀ε₀ ∂E/∂t   sin²θ + cos²θ = 1   λ = h/p   E = mc²   ∂²u/∂t² = c²∇²u   P = 2·ln(n)·σ   ';document.getElementById('eq').textContent=F.repeat(60)})();
+function hud(){const c=document.getElementById('hud');if(!c)return;const x=c.getContext('2d'),W=640,H=330,CY='#3fd0ff',OR='#ff7a45',WH='#d7dae0';let t=0;
+function arc(cx,cy,r,a,b,col,w){x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.arc(cx,cy,r,a,b);x.stroke();x.lineWidth=1}
+function tx(q,a,b,col){x.fillStyle=col||WH;x.font='11px monospace';x.fillText(q,a,b)}
+function f(){if(document.getElementById('hud')!==c)return;t+=.02;x.clearRect(0,0,W,H);x.lineWidth=1;x.strokeStyle=CY;
+x.strokeRect(90,70,40,150);for(let i=0;i<6;i++){x.beginPath();x.moveTo(90,70+i*30);x.lineTo(130,70+i*30);x.stroke()}
+x.strokeRect(20,110,60,70);x.strokeRect(140,110,60,70);
+for(let i=1;i<4;i++){x.beginPath();x.moveTo(20+i*15,110);x.lineTo(20+i*15,180);x.moveTo(140+i*15,110);x.lineTo(140+i*15,180);x.stroke()}
+x.beginPath();x.moveTo(80,145);x.lineTo(90,145);x.moveTo(130,145);x.lineTo(140,145);x.moveTo(110,52);x.lineTo(110,70);x.stroke();
+x.beginPath();x.ellipse(110,70,20,6,0,0,7);x.stroke();x.beginPath();x.arc(110,52,16,Math.PI,0);x.stroke();
+const sy=70+(Math.sin(t*2)+1)*75;x.strokeStyle=OR;x.beginPath();x.ellipse(110,sy,34,8,0,0,7);x.stroke();
+x.beginPath();x.moveTo(60,112);x.lineTo(40,90);x.lineTo(20,90);x.moveTo(160,112);x.lineTo(180,90);x.lineTo(205,90);x.moveTo(130,200);x.lineTo(160,250);x.lineTo(205,250);x.stroke();
+tx('ORIENTATION',20,84,OR);tx('ÉNERGIE',150,84,OR);tx('CHARGE UTILE',150,244,OR);
+const g=97-Math.abs(Math.sin(t))*3,g2=97-Math.abs(Math.cos(t*.7))*4;
+arc(400,105,84,0,7,'#2a2d34',6);arc(400,105,84,t,t+4.2*g/100,CY,6);
+arc(400,105,68,0,7,'#2a2d34',6);arc(400,105,68,-t*1.3,-t*1.3+5*g2/100,OR,6);
+arc(400,105,52,t*1.7,t*1.7+3.5,CY,3);arc(400,105,38,-t*.8,-t*.8+2,OR,3);
+tx('SIGNAL '+g.toFixed(0)+'%',330,100,WH);tx('CAPACITÉ '+g2.toFixed(0)+'%',330,116,WH);
+x.strokeStyle=OR;x.beginPath();x.moveTo(318,60);x.lineTo(280,30);x.lineTo(250,30);x.stroke();tx('LIAISON',250,24,OR);
+arc(575,80,36,Math.PI,Math.PI*2,'#2a2d34',6);arc(575,80,36,Math.PI,Math.PI*(1.66+Math.sin(t)*.03),CY,6);tx('ÉNERGIE 66%',538,100,WH);
+tx('TRAJECTOIRE PRÉVUE',260,205,WH);x.strokeStyle='#2a2d34';x.strokeRect(260,212,370,108);
+for(let k=0;k<5;k++){x.strokeStyle=k%2?CY:'#1d8fb3';x.beginPath();for(let i=0;i<=74;i++){const px=260+i*5,yy=312-k*9-Math.abs(Math.sin(i*.17+t+k*.5))*(28+k*5);i?x.lineTo(px,yy):x.moveTo(px,yy)}x.stroke()}
+x.strokeStyle=WH;x.beginPath();for(let i=0;i<=74;i++){const px=260+i*5,yy=300-(Math.sin(i*.12+t*.5)+1)*30-i*.4;i?x.lineTo(px,yy):x.moveTo(px,yy)}x.stroke();
+requestAnimationFrame(f)}f()}
+function hud2(){const c=document.getElementById('hud2');if(!c)return;const x=c.getContext('2d'),W=640,H=320,A='#d7dae0',B='#3fd0ff';let t=0;
+const LAND=[[.18,.35,.1,.12],[.3,.62,.07,.14],[.5,.3,.09,.09],[.52,.55,.07,.14],[.7,.3,.14,.11],[.82,.68,.05,.06]];
+const PT=Array.from({length:260},(_,i)=>{const y=1-2*(i+.5)/260,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]});
+function fr(a,b,w,h){x.strokeStyle='#2a2d34';x.strokeRect(a,b,w,h);x.strokeStyle=B;x.beginPath();x.moveTo(a,b+8);x.lineTo(a,b);x.lineTo(a+8,b);x.moveTo(a+w-8,b+h);x.lineTo(a+w,b+h);x.lineTo(a+w,b+h-8);x.stroke()}
+function f(){if(document.getElementById('hud2')!==c)return;t+=.02;x.clearRect(0,0,W,H);x.lineWidth=1;
+fr(10,10,200,120);x.fillStyle=A;for(let i=0;i<40;i++)for(let j=0;j<22;j++){const u=i/40,v=j/22;if(LAND.some(l=>((u-l[0])/l[2])**2+((v-l[1])/l[3])**2<1))x.fillRect(16+u*188,16+v*108,2,2)}
+x.fillStyle=B;x.fillRect(16+((t*.05)%1)*188,16,1,108);
+fr(230,10,200,200);x.fillStyle=A;PT.forEach(p=>{const X=p[0]*Math.cos(t)+p[2]*Math.sin(t),Z=-p[0]*Math.sin(t)+p[2]*Math.cos(t);if(Z>0)x.fillRect(330+X*80,110-p[1]*80,1.6,1.6)});x.strokeStyle=B;x.beginPath();x.arc(330,110,86,0,7);x.stroke();
+fr(450,10,180,60);x.strokeStyle=A;x.beginPath();for(let i=0;i<90;i++){const y=40+Math.sin(i*.5+t*6)*Math.sin(i*.09+t)*22;i?x.lineTo(456+i*1.9,y):x.moveTo(456,y)}x.stroke();
+fr(450,80,180,70);x.fillStyle=B;for(let i=0;i<14;i++){const h=10+Math.abs(Math.sin(t*2+i))*45;x.fillRect(458+i*12.5,144-h,8,h)}
+fr(10,140,200,170);x.strokeStyle='#2a2d34';[60,40,20].forEach(r=>{x.beginPath();x.arc(110,225,r,0,7);x.stroke()});x.strokeStyle=B;x.beginPath();x.moveTo(110,225);x.lineTo(110+Math.cos(t*2)*62,225+Math.sin(t*2)*62);x.stroke();
+fr(230,220,200,90);x.strokeStyle=A;x.beginPath();for(let i=0;i<=40;i++){const y=290-i*1.2-Math.abs(Math.sin(i*.4+t))*14;i?x.lineTo(240+i*4.6,y):x.moveTo(240,y)}x.stroke();x.fillStyle=B;x.font='11px monospace';x.fillText('KSAT 690 — '+(69.5+Math.sin(t)*.4).toFixed(1)+'%',240,236);
+fr(450,160,180,150);x.fillStyle=B;x.font='11px monospace';x.fillText('CHECKPOINT',458,176);x.font='22px monospace';x.fillStyle=A;x.fillText((58.9+Math.sin(t)*.5).toFixed(1)+'%',458,205);
+for(let i=0;i<4;i++){const h=30+Math.abs(Math.sin(t+i))*70;x.fillStyle=i%2?'#ff7a45':B;x.fillRect(560+i*15,300-h,9,h)}
+requestAnimationFrame(f)}f()}
 function show(){const k=D[location.hash.slice(1)]?location.hash.slice(1):"reseau";
 main.innerHTML="<h2>"+D[k].t+"</h2>"+D[k].h();
-nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));desk();trk();window.scrollTo(0,0)}
+nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));desk();trk();hud();hud2();window.scrollTo(0,0)}
 addEventListener("hashchange",show);show();
 const lines=["> INITIALISATION DU TERMINAL...","> CONNEXION AU SERVEUR SÉCURISÉ... OK","> CONTOURNEMENT DU PARE-FEU... OK","> DÉCHIFFREMENT DU DOSSIER « SYNAPSE »... OK","> ACCÈS ACCORDÉ."];
 const bt=document.getElementById("boot");let i=0;
 (function(){const cv=document.getElementById('sat'),x=cv.getContext('2d'),lg=document.getElementById('log'),br=document.getElementById('bar'),co=document.getElementById('co');const R=Math.PI/180;let t=0,p=0,k=0;const L=[[0,'> SYNCHRONISATION SATELLITE SAT-07...'],[20,'> VERROUILLAGE DE LA CIBLE... OK'],[40,'> LIAISON MONTANTE CHIFFRÉE... OK'],[60,'> CONTOURNEMENT DU PARE-FEU... OK'],[80,'> DÉCHIFFREMENT DU DOSSIER « SYNAPSE »... OK'],[100,'> ACCÈS ACCORDÉ.']];
 function P(la,lo){const c=Math.cos(la);return[150+c*Math.sin(lo+t)*100,150-Math.sin(la)*100,c*Math.cos(lo+t)]}
 function line(f,a,b,s){x.beginPath();let on=false;for(let v=a;v<=b;v+=s){const q=f(v);if(q[2]>=0){on?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);on=true}else on=false}x.stroke()}
-function draw(){if(!document.getElementById('boot'))return;t+=.02;x.clearRect(0,0,300,300);x.strokeStyle='#33ff66';x.lineWidth=1;x.globalAlpha=.9;x.beginPath();x.arc(150,150,100,0,7);x.stroke();x.globalAlpha=.4;
+function draw(){if(!document.getElementById('boot'))return;t+=.02;x.clearRect(0,0,300,300);x.strokeStyle='#d7dae0';x.lineWidth=1;x.globalAlpha=.9;x.beginPath();x.arc(150,150,100,0,7);x.stroke();x.globalAlpha=.4;
 for(let a=-60;a<=60;a+=30)line(v=>P(a*R,v*R),0,360,6);
 for(let o=0;o<360;o+=30)line(v=>P(v*R,o*R),-90,90,6);
 x.globalAlpha=.7;x.setLineDash([4,4]);x.beginPath();x.ellipse(150,150,140,45,-.4,0,7);x.stroke();x.setLineDash([]);
 const w=t*2.5,px=Math.cos(w)*140,py=Math.sin(w)*45,sx=150+px*Math.cos(-.4)-py*Math.sin(-.4),sy=150+px*Math.sin(-.4)+py*Math.cos(-.4);
-x.globalAlpha=1;x.fillStyle='#33ff66';x.fillRect(sx-3,sy-3,6,6);x.fillRect(sx-10,sy-1,5,2);x.fillRect(sx+5,sy-1,5,2);
-const q=P(30*R,20*R);if(q[2]>0){const r=6+(t*20%12);x.strokeStyle='#ffb000';x.beginPath();x.arc(q[0],q[1],r,0,7);x.stroke();x.beginPath();x.moveTo(q[0]-14,q[1]);x.lineTo(q[0]+14,q[1]);x.moveTo(q[0],q[1]-14);x.lineTo(q[0],q[1]+14);x.stroke();x.beginPath();x.moveTo(sx,sy);x.lineTo(q[0],q[1]);x.globalAlpha=.4;x.stroke()}
+x.globalAlpha=1;x.fillStyle='#d7dae0';x.fillRect(sx-3,sy-3,6,6);x.fillRect(sx-10,sy-1,5,2);x.fillRect(sx+5,sy-1,5,2);
+const q=P(30*R,20*R);if(q[2]>0){const r=6+(t*20%12);x.strokeStyle='#c9b37e';x.beginPath();x.arc(q[0],q[1],r,0,7);x.stroke();x.beginPath();x.moveTo(q[0]-14,q[1]);x.lineTo(q[0]+14,q[1]);x.moveTo(q[0],q[1]-14);x.lineTo(q[0],q[1]+14);x.stroke();x.beginPath();x.moveTo(sx,sy);x.lineTo(q[0],q[1]);x.globalAlpha=.4;x.stroke()}
 requestAnimationFrame(draw)}
 window.go=function(){draw();const iv=setInterval(()=>{p=Math.min(100,p+1.6);br.style.width=p+'%';co.textContent='LAT '+(20+Math.random()*60).toFixed(2)+'  LON '+(Math.random()*180).toFixed(2)+'  ALT 35786 KM';while(k<L.length&&p>=L[k][0])lg.textContent+=L[k++][1]+'\n';if(p>=100){clearInterval(iv);setTimeout(()=>{const b=document.getElementById('boot');b&&b.remove()},600)}},60)};})();
 bt.onclick=()=>bt.remove();
-(function(){const u=document.getElementById('lu'),pw=document.getElementById('lp'),m=document.getElementById('lm'),lg=document.getElementById('login');let busy=false;
-function ok(){if(busy)return;if(!u.value.trim()||!pw.value){m.textContent='> IDENTIFIANT ET MOT DE PASSE REQUIS';return}if(u.value.trim().toLowerCase()!=='loba.radiata'||pw.value!=='2806'){m.textContent='> ACCÈS REFUSÉ — IDENTIFIANTS INVALIDES';pw.value='';return}busy=true;const L=['> VÉRIFICATION DES IDENTIFIANTS...','> EMPREINTE VALIDÉE...','> ACCÈS AUTORISÉ'];let i=0;m.textContent='';(function n(){if(i<L.length){m.textContent=L[i++];setTimeout(n,450)}else{lg.remove();window.go()}})()}
-document.getElementById('lg').onclick=ok;[u,pw].forEach(e=>e.onkeydown=ev=>{if(ev.key=='Enter')ok()});pw.focus()})();
+(function(){const u=document.getElementById('lu'),pw=document.getElementById('lp'),m=document.getElementById('lm'),lg=document.getElementById('login'),tl=document.getElementById('tl2'),cv=document.getElementById('rain'),x=cv.getContext('2d');let busy=false,tries=0,lock=0,dr=[];
+function sz(){cv.width=innerWidth;cv.height=innerHeight}sz();addEventListener('resize',sz);
+(function r(){if(!lg.isConnected)return;const n=Math.floor(cv.width/16),ch='01ABCDEF789$#%<>/';while(dr.length<n)dr.push(Math.random()*cv.height/16);x.fillStyle='rgba(2,8,4,.15)';x.fillRect(0,0,cv.width,cv.height);x.fillStyle='#1fd16a';x.font='14px monospace';for(let i=0;i<n;i++){x.fillText(ch[Math.random()*ch.length|0],i*16,dr[i]*16);if(dr[i]*16>cv.height&&Math.random()>.975)dr[i]=0;dr[i]++}setTimeout(()=>requestAnimationFrame(r),45)})();
+const B=['> ssh -i key.pem agent@node-07','> Connexion chiffrée établie ... OK','> Empreinte hôte vérifiée ... OK','> Authentification requise'];let bi=0;(function nx(){if(bi<B.length){tl.textContent+=B[bi++]+'\n';setTimeout(nx,420)}else u.focus()})();
+function msg(t,c){m.style.color=c||'#ffb347';m.textContent=t}
+function ok(){if(busy)return;if(Date.now()<lock){msg('> VERROUILLÉ — patiente '+Math.ceil((lock-Date.now())/1000)+' s','#ff4d4d');return}
+if(!u.value.trim()||!pw.value){msg('> IDENTIFIANT ET MOT DE PASSE REQUIS');return}
+if(u.value.trim().toLowerCase()!=='loba.radiata'||pw.value!=='2806'){tries++;pw.value='';const t=lg.querySelector('.tm');t.classList.remove('sk');void t.offsetWidth;t.classList.add('sk');msg('> ACCÈS REFUSÉ ('+tries+'/3)','#ff4d4d');if(tries>=3){tries=0;lock=Date.now()+5000;msg('> 3 ÉCHECS — VERROUILLAGE 5 s','#ff4d4d')}return}
+busy=true;let p=0;const iv=setInterval(()=>{p+=4;const h=Array.from({length:24},()=>'0123456789ABCDEF'[Math.random()*16|0]).join('');msg('> DÉCHIFFREMENT '+Math.min(p,100)+'% '+(p<100?h:'ACCÈS ACCORDÉ'),'#7dffb0');if(p>=100){clearInterval(iv);setTimeout(()=>{lg.remove();window.go()},500)}},60)}
+document.getElementById('lg').onclick=ok;[u,pw].forEach(e=>e.onkeydown=ev=>{if(ev.key=='Enter')ok()})})();
 </script>
 </body>
 </html>
